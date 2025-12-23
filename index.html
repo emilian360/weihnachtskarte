@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Weihnachten gerettet</title>
+    <link href="css/styles.css" rel="stylesheet">
+
+  <!-- Font Awesome Code einfügen -->
+ 
+</head>
+
+
+<!-- Was soll repariert werden?
+
+-CSS verbinden
+-hellgrauer Hintergrund
+-Überschrift = Frohe Weihnachten
+-zentrierte Weihnachtsbox
+-stimmige Farben
+-weihnachtliche Googlefont von Webfontshelper
+-nette Icons von fontawesome
+-Bild sichtbar (lokal oder URL) https://images.unsplash.com/photo-1543589077-47d81606c1bf
+
+-->
+
+
+<body>
+    <audio id="playMusic" preload="auto">
+<source src="media/xmas.mp3" type="audio/mpeg">
+    Dein Browser unterstützt kein Audio.
+</audio>
+<button id="playBtn">Musik abspielen</button>    
+ 
+<script>
+    const playBtn = document.getElementById("playBtn");
+    const playMusic = document.getElementById("playMusic");
+    playBtn.addEventListener("click", () => {
+        playMusic.volume = 0.4;
+        playMusic.play();
+    });
+</script>
+    <script src="https://kit.fontawesome.com/494495ecf5.js" crossorigin="anonymous"></script>
+
+  <!-- Schnee -->
+  <div id="snow-container"></div>
+
+  <div class="box clearfix">
+      <h1>Frohe Weihnachten Papa</h1>   
+    <!-- hier Icons -->
+       <i class="fa-solid fa-gift fa-beat"></i>
+       <i class="fa-solid fa-sleigh fa-beat-fade"></i>
+       <i class="fa-solid fa-candy-cane fa-spin"></i>
+      <hr>
+
+	<p>Wenn Lichter leuchten, leise und warm,<br>
+und Weihnachten liegt in jedem Arm,<br>
+denk ich daran, wie schön es ist,<br>
+dass du mein Papa bist.<br>
+
+Danke für alles, das ganze Jahr,<br>
+für deine Nähe, immer da.<br>
+Frohe Weihnachten wünsch ich dir,<br>
+Papa – von Herzen, dein Emilian 💖🎄</p>
+      
+<div><img src="snowman.png" width="400px"></div>
+
+	
+    <button id="snowBtn">
+      <i class="fa-solid fa-snowflake"></i>
+      Drück drauf Örni
+    </button>
+	
+  </div>
+
+  <script>
+    const button = document.getElementById("snowBtn");
+    const container = document.getElementById("snow-container");
+
+    button.addEventListener("click", () => {
+      const interval = setInterval(createSnowflake, 200);
+
+      setTimeout(() => {
+        clearInterval(interval);
+      }, 10000);
+    });
+
+    function createSnowflake() {
+      const snowflake = document.createElement("i");
+      snowflake.className = "fa-solid fa-snowflake snowflake";
+
+      snowflake.style.left = Math.random() * 100 + "vw";
+      snowflake.style.fontSize = (14 + Math.random() * 20) + "px";
+      snowflake.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+      container.appendChild(snowflake);
+
+      setTimeout(() => {
+        snowflake.remove();
+      }, 9000);
+    }
+  </script>
+
+</body>
+</html>
+
